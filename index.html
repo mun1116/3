@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Dark Dungeon 2D - ハクスラ・プロトタイプ</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+
+<div class="hud-top">
+  <div class="hud-card hp-wrap">
+    <div class="hp-label"><span>HP</span><span id="hpText">100 / 100</span></div>
+    <div class="hp-bar"><div class="hp-fill" id="hpFill"></div></div>
+    <div class="stat-mini">
+      <span>攻 <b id="stAtk">12</b></span>
+      <span>防 <b id="stDef">2</b></span>
+      <span>速 <b id="stSpd">100%</b></span>
+      <span>倒 <b id="stKill">0</b></span>
+    </div>
+  </div>
+  <div class="hud-actions">
+    <button class="btn btn-gold" id="openInvBtn">装備 / 鞄</button>
+    <button class="btn" id="resetBtn">再出撃</button>
+  </div>
+</div>
+
+<div id="stickBase"><div id="stickKnob"></div></div>
+<div class="mobile-right">
+  <button id="lootBtn">🔍 漁る</button>
+  <button id="attackBtn">斬撃</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Inventory / Equipment Modal (Portrait stacked: Equip top, Inv bottom) -->
+<div class="modal-backdrop" id="invModal">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div class="modal-title" id="invModalTitle">装備 &amp; インベントリ</div>
+      <button class="btn" id="closeInvBtn">閉じる</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-box" id="equipSection">
+        <div class="section-title">
+          <span>装備スロット（長押しで移動・入替）</span>
+          <span id="modalStatsText" style="color:#f7df8a;">攻12 / 防2 / HP100</span>
+        </div>
+        <div class="equip-grid" id="equipGrid"></div>
+      </div>
+
+      <div class="dual-grids" id="dualGrids">
+        <div class="section-box" id="corpseSection" style="display:none; width:auto;">
+          <div class="section-title">
+            <span id="corpseTitle">死骸のインベントリ (6×4)</span>
+            <span style="font-size:10px;">長押しD&amp;D可</span>
+          </div>
+          <div class="inv-scroll"><div class="inv-grid" id="corpseGrid"></div></div>
+        </div>
+
+        <div class="section-box" style="width:auto;">
+          <div class="section-title">
+            <span>自分のインベントリ (8×5)</span>
+            <span style="font-size:10px;">長押しD&amp;D可</span>
+          </div>
+          <div class="inv-scroll"><div class="inv-grid" id="playerGrid"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="detail-text" id="itemDetail">アイテムをタップして詳細表示、200ms長押し（PCはドラッグ）で移動・装備。</div>
+      <div class="detail-btns" id="itemActions"></div>
+    </div>
+  </div>
+</div>
+
+<div id="dragGhost"><div class="g-icon"></div><div class="g-name"></div></div>
+
+<!-- Data Files (ここを編集するとアイテムやレアリティを自由に増やせます) -->
+<script src="data/config.js"></script>
+<script src="data/rarities.js"></script>
+<script src="data/items.js"></script>
+
+<!-- Game Modules -->
+<script src="js/state.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/dragdrop.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
