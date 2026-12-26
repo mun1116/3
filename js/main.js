@@ -12,7 +12,6 @@
   });
   window.addEventListener('keyup', e => { S.keys[e.code] = false; });
 
-  // Virtual stick
   const stickBase = document.getElementById('stickBase');
   const stickKnob = document.getElementById('stickKnob');
   let stickId = null;

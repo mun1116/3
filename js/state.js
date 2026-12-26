@@ -10,7 +10,7 @@ window.GameState = {
   nextItemId: 1,
   modalOpen: false,
   activeCorpse: null,
-  selected: null, // { src: 'equip'|'player'|'corpse', key?, item }
+  selected: null,
   camX: 0,
   camY: 0,
   keys: {},

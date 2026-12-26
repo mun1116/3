@@ -3,7 +3,6 @@
   const CFG = window.GAME_CONFIG;
   const S = window.GameState;
 
-  // 画像（img）が設定されていれば <img> を描画、未設定・読込失敗時は自動で絵文字にフォールバック
   window.renderItemIcon = (item, cls = 'it-icon') => {
     if (item.img) {
       return `<img class="${cls} it-img" src="${item.img}" alt="${item.name}" draggable="false" onerror="this.outerHTML='<span class=\\'${cls}\\'>${item.icon}</span>'">`;

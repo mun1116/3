@@ -82,7 +82,7 @@
     document.getElementById('stDef').textContent = def;
     document.getElementById('stSpd').textContent = `${spdPct}%`;
     document.getElementById('stKill').textContent = S.kills;
-    document.getElementById('modalStatsText').textContent = `攻${atk} / 防${def} / HP${p.maxHp} / 速${spdPct}%`;
+    document.getElementById('modalStatsText').textContent = `攻${atk} / 防${def} / HP${p.maxHp}`;
   };
 
   window.removeFromSrc = (src, key, item) => {
