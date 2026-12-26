@@ -35,7 +35,7 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- Inventory / Equipment Modal (Portrait stacked: Equip top, Inv bottom) -->
+<!-- Inventory / Equipment Modal (Landscape 3-column: Left Equip | Center Player Inv | Right Corpse/Chest) -->
 <div class="modal-backdrop" id="invModal">
   <div class="modal-panel">
     <div class="modal-head">
@@ -43,29 +43,32 @@
       <button class="btn" id="closeInvBtn">閉じる</button>
     </div>
     <div class="modal-body">
-      <div class="section-box" id="equipSection">
-        <div class="section-title">
-          <span>装備スロット（長押しで移動・入替）</span>
-          <span id="modalStatsText" style="color:#f7df8a;">攻12 / 防2 / HP100</span>
-        </div>
-        <div class="equip-grid" id="equipGrid"></div>
-      </div>
-
-      <div class="dual-grids" id="dualGrids">
-        <div class="section-box" id="corpseSection" style="display:none; width:auto;">
+      <div class="tri-layout" id="triLayout">
+        <!-- 左：装備 -->
+        <div class="section-box col-equip" id="equipSection">
           <div class="section-title">
-            <span id="corpseTitle">死骸のインベントリ (6×4)</span>
-            <span style="font-size:10px;">長押しD&amp;D可</span>
+            <span>装備スロット</span>
+            <span id="modalStatsText" style="color:#f7df8a; font-size:11px;">攻12 / 防2 / HP100</span>
           </div>
-          <div class="inv-scroll"><div class="inv-grid" id="corpseGrid"></div></div>
+          <div class="equip-grid" id="equipGrid"></div>
         </div>
 
-        <div class="section-box" style="width:auto;">
+        <!-- 真ん中：自分のインベントリ -->
+        <div class="section-box col-inv" id="playerSection">
           <div class="section-title">
             <span>自分のインベントリ (8×5)</span>
             <span style="font-size:10px;">長押しD&amp;D可</span>
           </div>
           <div class="inv-scroll"><div class="inv-grid" id="playerGrid"></div></div>
+        </div>
+
+        <!-- 右：死骸・宝箱のインベントリ -->
+        <div class="section-box col-corpse" id="corpseSection" style="display:none;">
+          <div class="section-title">
+            <span id="corpseTitle">死骸のインベントリ (6×4)</span>
+            <span style="font-size:10px;">長押しD&amp;D可</span>
+          </div>
+          <div class="inv-scroll"><div class="inv-grid" id="corpseGrid"></div></div>
         </div>
       </div>
     </div>
